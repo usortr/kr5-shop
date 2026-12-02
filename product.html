@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Карточка товара SpruceMarket: описание, характеристики, похожие товары и отзывы.">
+  <meta name="theme-color" content="#141815">
+  <title>Карточка товара — SpruceMarket</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/responsive.css">
+  <script src="js/products.js" defer></script>
+  <script src="js/cart.js" defer></script>
+  <script src="js/main.js" defer></script>
+</head>
+<body>
+
+  <a class="skip-link" href="#main">Перейти к содержимому</a>
+
+  <header class="site-header">
+    <div class="container site-header__inner">
+      <a class="site-header__logo" href="index.html">
+        <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 3 7 10h3l-4 6h5v5h2v-5h5l-4-6h3z"/></svg>
+        SpruceMarket
+      </a>
+
+      <button class="site-header__toggler" type="button" id="nav-toggle"
+              aria-controls="main-nav" aria-expanded="false" aria-label="Открыть меню">
+        <span class="site-header__toggler-bar"></span>
+        <span class="site-header__toggler-bar"></span>
+        <span class="site-header__toggler-bar"></span>
+      </button>
+
+      <nav class="site-nav" id="main-nav" aria-label="Основная навигация">
+        <ul class="site-nav__list">
+          <li class="site-nav__item"><a class="site-nav__link" href="index.html">Главная</a></li>
+          <li class="site-nav__item"><a class="site-nav__link" href="catalog.html">Каталог</a></li>
+          <li class="site-nav__item"><a class="site-nav__link" href="contacts.html">Контакты</a></li>
+          <li class="site-nav__item">
+            <a class="site-nav__cart" href="order.html" aria-label="Корзина">
+              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                <path d="M3 4h2l2.2 10.2a2 2 0 0 0 2 1.6h7.6a2 2 0 0 0 2-1.55L20.5 8H6.2"/>
+                <circle cx="10" cy="20" r="1.4" fill="currentColor" stroke="none"/>
+                <circle cx="17" cy="20" r="1.4" fill="currentColor" stroke="none"/>
+              </svg>
+              <span class="site-nav__cart-label">Корзина</span>
+              <span class="site-nav__cart-count" id="cart-count" hidden>0</span>
+            </a>
+          </li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container product-page" id="main">
+    <nav class="breadcrumbs" aria-label="Хлебные крошки">
+      <ol class="breadcrumbs__list">
+        <li class="breadcrumbs__item"><a class="breadcrumbs__link" href="index.html">Главная</a></li>
+        <li class="breadcrumbs__item"><a class="breadcrumbs__link" href="catalog.html">Каталог</a></li>
+        <li class="breadcrumbs__item"><span class="breadcrumbs__current" aria-current="page">Товар</span></li>
+      </ol>
+    </nav>
+
+    <div id="product-detail">
+      <!-- Содержимое карточки товара генерируется через JavaScript -->
+    </div>
+  </main>
+
+  <footer class="site-footer" id="contacts">
+    <div class="container site-footer__inner">
+      <p class="site-footer__text">&copy; 2026 SpruceMarket. Учебный проект.</p>
+      <p class="site-footer__text">«Фронтенд и бэкенд разработка» · КР №3</p>
+    </div>
+  </footer>
+
+  <button class="back-to-top" id="backToTop" type="button" aria-label="Вернуться наверх">
+    <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 19V5M6 11l6-6 6 6"/></svg>
+  </button>
+
+  <dialog class="modal" id="order-modal" aria-labelledby="order-modal-title">
+    <div class="modal__header">
+      <h2 class="modal__title" id="order-modal-title">Оформление заказа</h2>
+      <button class="modal__close" type="button" data-modal-close aria-label="Закрыть окно">
+        <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 6l12 12M18 6L6 18"/></svg>
+      </button>
+    </div>
+    <div class="modal__body">
+      <form class="form" id="orderForm" data-validate data-success="Заказ успешно оформлен!" novalidate>
+        <input type="hidden" id="selectedProduct" name="product">
+
+        <div class="form__field">
+          <label class="form__label" for="orderName">Ваше имя</label>
+          <input class="form__input" type="text" id="orderName" name="name" required minlength="2"
+                 autocomplete="name" aria-describedby="orderName-error">
+          <span class="form__error" id="orderName-error">Введите имя (минимум 2 символа).</span>
+        </div>
+
+        <div class="form__field">
+          <label class="form__label" for="orderPhone">Телефон</label>
+          <input class="form__input" type="tel" id="orderPhone" name="phone" inputmode="tel"
+                 placeholder="+7 (999) 000-00-00" pattern="^\+7 \(\d{3}\) \d{3}-\d{2}-\d{2}$" required
+                 autocomplete="tel" aria-describedby="orderPhone-error">
+          <span class="form__error" id="orderPhone-error">Формат: +7 (999) 000-00-00</span>
+        </div>
+
+        <div class="form__field form__field--wide">
+          <label class="form__check" for="orderAgreement">
+            <input type="checkbox" id="orderAgreement" name="agreement" required aria-describedby="orderAgreement-error">
+            <span>Согласен на обработку персональных данных</span>
+          </label>
+          <span class="form__error" id="orderAgreement-error">Необходимо ваше согласие.</span>
+        </div>
+
+        <button class="button button--primary button--block" type="submit">Подтвердить заказ</button>
+      </form>
+    </div>
+  </dialog>
+
+  <div class="toast" id="app-toast" role="status" aria-live="polite" aria-atomic="true">
+    <svg class="icon toast__icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M8 12.5l2.6 2.6L16 9.5"/></svg>
+    <span class="toast__text" id="app-toast-text"></span>
+    <button class="toast__close" type="button" data-toast-close aria-label="Закрыть уведомление">
+      <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 6l12 12M18 6L6 18"/></svg>
+    </button>
+  </div>
+
+</body>
+</html>
