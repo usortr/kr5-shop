@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 720" width="960" height="720" role="img" aria-label="Зарядное устройство GaN 65 Вт">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#232b26"/>
+      <stop offset="1" stop-color="#141815"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="0.5" cy="0.45" r="0.65">
+      <stop offset="0" stop-color="#639477" stop-opacity="0.3"/>
+      <stop offset="1" stop-color="#639477" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="body" x1="0.2" y1="0" x2="0.9" y2="1">
+      <stop offset="0" stop-color="#4a564e"/>
+      <stop offset="0.55" stop-color="#2b332d"/>
+      <stop offset="1" stop-color="#1c221e"/>
+    </linearGradient>
+    <linearGradient id="face" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#232b26"/>
+      <stop offset="1" stop-color="#161b17"/>
+    </linearGradient>
+    <linearGradient id="bolt" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#f5c542"/>
+      <stop offset="1" stop-color="#e08a5c"/>
+    </linearGradient>
+  </defs>
+  <rect width="960" height="720" fill="url(#bg)"/>
+  <rect width="960" height="720" fill="url(#glow)"/>
+  <ellipse cx="480" cy="596" rx="250" ry="30" fill="#0d100e" opacity="0.65"/>
+  <g>
+    <rect x="330" y="180" width="300" height="380" rx="46" fill="url(#body)"/>
+    <rect x="330" y="180" width="300" height="380" rx="46" fill="none" stroke="#333d36" stroke-width="2"/>
+    <rect x="354" y="204" width="120" height="332" rx="30" fill="#e6ebe7" opacity="0.05"/>
+    <rect x="376" y="300" width="208" height="220" rx="26" fill="url(#face)"/>
+    <g>
+      <rect x="410" y="340" width="140" height="44" rx="22" fill="#141815" stroke="#4c7a5c" stroke-width="3"/>
+      <rect x="430" y="354" width="100" height="16" rx="8" fill="#2b332d"/>
+      <rect x="410" y="420" width="140" height="44" rx="22" fill="#141815" stroke="#4c7a5c" stroke-width="3"/>
+      <rect x="430" y="434" width="100" height="16" rx="8" fill="#2b332d"/>
+    </g>
+    <path d="M492 216l-34 52h24l-14 44 44-56h-26Z" fill="url(#bolt)"/>
+    <text x="480" y="546" text-anchor="middle" font-family="system-ui, sans-serif" font-size="26" font-weight="700" fill="#9aa79e" letter-spacing="2">GaN 65W</text>
+    <g fill="#3d4740">
+      <rect x="398" y="146" width="26" height="48" rx="8"/>
+      <rect x="536" y="146" width="26" height="48" rx="8"/>
+    </g>
+  </g>
+  <g stroke="#639477" stroke-width="3" fill="none" opacity="0.5" stroke-linecap="round">
+    <path d="M240 320h-40m40 60h-64m64 60h-40"/>
+    <path d="M720 320h40m-40 60h64m-64 60h40"/>
+  </g>
+</svg>

@@ -1,0 +1,5 @@
+node_modules/
+dist/
+.qwen/
+*.local
+.DS_Store
